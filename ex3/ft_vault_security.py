@@ -11,7 +11,7 @@ def secure_archive(file_name: str, mode: str = "r",
                 f.write(content)
                 result = "Content successfully written to file"
                 return True, result
-    except OSError as oe:
+    except (OSError, UnicodeDecodeError) as oe:
         result = str(oe)
         return False, result
 
